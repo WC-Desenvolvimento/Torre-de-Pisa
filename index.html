@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido online de pizzaria</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração de site de pedidos para pizzaria.">
+<meta property="og:type" content="website"><meta property="og:title" content="Escolha o tamanho, junte dois sabores e peça"><meta property="og:description" content="Da mini à gigante, com o pedido chegando na hora para a pizzaria. Site de demonstração.">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Torre-de-Pisa/img/previa-link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Fatia de pizza sendo puxada, com queijo derretido"><meta property="og:url" content="https://wc-desenvolvimento.github.io/Torre-de-Pisa/"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8101e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Forno Toscano">
+<link rel="icon" href="icones/192.png">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<div class="demo"><span>Demonstração</span>
+  <nav aria-label="Telas da demonstração"><a href="#inicio" data-tela="site">Site do cliente</a><a href="#painel" data-tela="painel">Tela da pizzaria <b id="nnovos" hidden></b></a><button data-editar>Editar logo</button></nav>
+</div>
+
+<div id="fbalcao" hidden><span></span><button data-sairbalcao>Cancelar</button></div>
+
+<main id="site">
+  <header class="topo" id="topo">
+    <div class="hero">
+      <div class="herotxt">
+        <p class="marca" data-nome></p>
+        <h1>Nossa pizza tem uma queda por você</h1>
+        <p>Escolha o tamanho, junte dois sabores e mande o pedido em poucos toques.</p>
+        <div class="acoes"><button class="bt" data-montar>Montar minha pizza</button><a class="bt2" href="#cardapio" data-rola>Ver o cardápio</a><button class="bt2" data-instala hidden>Instalar o app</button></div>
+        <p class="aberto" id="aberto"></p>
+        <p class="peq">Site de demonstração, não atende pedidos reais.</p>
+      </div>
+      <div class="arcada" aria-hidden="true">
+        <div class="arco"><img src="img/capa-torre.webp" alt=""></div>
+        <div class="arco"><video src="video/fatia.mp4" poster="video/fatia.webp" autoplay muted loop playsinline></video></div>
+        <div class="arco"><img src="img/capa-forno.webp" alt=""></div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="ttam">
+    <h2 id="ttam">Qual o tamanho da fome?</h2>
+    <div class="tams">
+      <button data-montar="m"><span class="pz corte t-m" style="--n:2"><i style="background-image:url(img/r-confete.webp)"></i><i></i></span><span><b>Mini</b>2 pedaços, só doces</span></button>
+      <button data-montar="b"><span class="pz corte t-b" style="--n:4"><i style="background-image:url(img/r-marg2.webp)"></i><i></i></span><span><b>Broto</b>4 pedaços</span></button>
+      <button data-montar="g"><span class="pz corte t-g" style="--n:8"><i style="background-image:url(img/r-pepe.webp)"></i><i></i></span><span><b>Grande</b>8 pedaços</span></button>
+      <button data-montar="x"><span class="pz corte t-x" style="--n:12"><i style="background-image:url(img/r-port2.webp)"></i><i></i></span><span><b>Gigante</b>12 pedaços</span></button>
+    </div>
+  </section>
+
+  <section class="dest" aria-labelledby="tdest">
+    <h2 id="tdest">Sugestões da casa</h2>
+    <div class="trilho" id="trilho" tabindex="0"></div>
+  </section>
+
+  <section class="faixa" aria-labelledby="tfx">
+    <video src="video/massa.mp4" poster="video/massa.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div><h2 id="tfx">Cada metade de um jeito</h2><p>Você vê a pizza pronta na tela antes de pedir.</p><button class="bt" data-montar>Montar minha pizza</button></div>
+  </section>
+
+  <section id="cardapio" aria-labelledby="tcard">
+    <h2 id="tcard">Cardápio</h2>
+    <div class="barra">
+      <div class="cats" id="cats" role="tablist" aria-label="Categorias"></div>
+      <input id="busca" type="search" placeholder="Buscar sabor ou ingrediente" aria-label="Buscar sabor ou ingrediente" autocomplete="off">
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <p class="conta" id="conta" aria-live="polite"></p>
+    <div class="grade" id="grade"></div>
+    <button class="bt2 mais" id="mais" hidden></button>
+  </section>
+
+  <footer>
+    <p class="marca" data-nome></p>
+    <p id="rodape"></p>
+    <div><button class="bt2" data-instala hidden>Instalar o app</button></div>
+    <p class="peq">Imagens ilustrativas. Nome, horário, taxa de entrega e preço da pizza salgada grande são de exemplo. Sabores e preços precisam ser confirmados pela pizzaria. Bebidas alcoólicas só para maiores de 18 anos.</p>
+  </footer>
+
+  <nav class="baixo" aria-label="Atalhos">
+    <a href="#topo" data-rola>Início</a><a href="#cardapio" data-rola>Cardápio</a><button data-pedidos>Meus pedidos</button><button class="sac" data-sacola>Sacola <b id="nsac"></b></button>
+  </nav>
+</main>
+
+<main id="painel" hidden>
+  <header class="ptopo">
+    <div><h1>Pedidos de hoje</h1><p id="presumo"></p></div>
+    <div class="acoes"><button class="bt2" id="pausa" aria-pressed="false">Pausar pedidos</button><button class="bt2" id="som" aria-pressed="false">Ligar o som</button><button class="bt2" id="exemplo">Criar pedido de exemplo</button></div>
+  </header>
+  <div class="cats pab" id="pab" role="tablist" aria-label="Seções do painel"></div>
+  <div id="pcorpo"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dtit"><div id="dcorpo"></div></dialog>
+<div id="papel" aria-hidden="true"></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="cardapio.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
