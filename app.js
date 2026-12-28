@@ -105,7 +105,7 @@ function textoCliente(p) {
 const logoOk = l => typeof l === 'string' && /^data:image\/(webp|png|jpeg);base64,[\w+/=]+$/.test(l) && l.length < 200000 ? l : '';
 function aplicaCfg() {
   const lg = logoOk(cfg.logo);
-  $$('[data-nome]').forEach(e => { e.textContent = cfg.nome; if (lg) { const i = new Image(); i.src = lg; i.alt = ''; i.className = cfg.logoF === 'r' ? 'red' : ''; i.style.setProperty('--t', Math.min(180, Math.max(56, Number(cfg.logoT) || 88)) + 'px'); e.prepend(i); } }); document.title = `${cfg.nome}: pedido online`;
+  $$('[data-nome]').forEach(e => { e.textContent = cfg.nome; if (lg) { const i = new Image(); i.src = lg; i.alt = ''; i.className = cfg.logoF === 'r' ? 'red' : ''; i.style.setProperty('--t', Math.min(180, Math.max(56, Number(cfg.logoT) || 88)) + 'px'); i.onload = () => e.classList.toggle('larga', i.naturalWidth > i.naturalHeight * 1.3); e.prepend(i); } else e.classList.remove('larga'); }); document.title = `${cfg.nome}: pedido online`;
   const m = s => { const [h, n] = String(s).split(':').map(Number); return h * 60 + (n || 0); }, d = new Date(), a = d.getHours() * 60 + d.getMinutes(), i = m(cfg.abre), f = m(cfg.fecha);
   $('#pausa').textContent = cfg.pausa ? 'Voltar a receber' : 'Pausar pedidos'; $('#pausa').setAttribute('aria-pressed', !!cfg.pausa);
   const ok = f > i ? a >= i && a < f : a >= i || a < f, h = s => s.replace(':', 'h').replace(/h00$/, 'h');
@@ -119,7 +119,7 @@ const curto = n => { const c = n.replace(/^(pizzaria|esfiharia)(\s+e\s+(pizzaria
 const urlDe = f => new URL(f, document.baseURI).href;
 async function icone(l, t, k) { // k = tamanho da logo dentro do ícone; o fundo é a própria logo, desfocada
   const i = new Image(); i.src = l; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d'), des = (n, cobre) => { const e = (cobre ? Math.max : Math.min)(n / i.naturalWidth, n / i.naturalHeight), a = i.naturalWidth * e, b = i.naturalHeight * e; g.drawImage(i, (t - a) / 2, (t - b) / 2, a, b); };
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, t, t); if (k < 1) { g.filter = `blur(${t / 18}px)`; des(t * 1.2, true); g.filter = 'none'; } g.imageSmoothingQuality = 'high'; des(t * k); return c;
+  g.fillStyle = '#104042'; g.fillRect(0, 0, t, t); if (k < 1) { g.filter = `blur(${t / 18}px)`; des(t * 1.2, true); g.filter = 'none'; } g.imageSmoothingQuality = 'high'; des(t * k); return c;
 }
 const blobDe = c => new Promise(k => c.toBlob(k, 'image/png'));
 let marcaFeita = '', filaMarca = Promise.resolve();
@@ -130,7 +130,7 @@ async function fazMarca() {
   await Promise.all((await c.keys()).filter(q => !q.url.endsWith('/loja.json')).map(q => c.delete(q)));
   let src = ['192', '512', 'mascara'];
   if (l) { src = [`a${h}`, `b${h}`, `c${h}`]; for (const [n, t, k] of [[src[0], 192, 1], [src[1], 512, 1], [src[2], 512, .8]]) await poe(`icones/${n}.png`, await blobDe(await icone(l, t, k)), 'image/png'); }
-  await poe('app.webmanifest', JSON.stringify({ id: urlDe('./'), name: cfg.nome, short_name: curto(cfg.nome), description: 'Pedido online da pizzaria', lang: 'pt-BR', start_url: urlDe('./'), scope: urlDe('./'), display: 'standalone', background_color: '#ffffff', theme_color: '#c8101e', icons: src.map((n, i) => ({ src: urlDe(`icones/${n}.png`), sizes: i ? '512x512' : '192x192', type: 'image/png', purpose: i === 2 ? 'maskable' : 'any' })) }), 'application/manifest+json');
+  await poe('app.webmanifest', JSON.stringify({ id: urlDe('./'), name: cfg.nome, short_name: curto(cfg.nome), description: 'Pedido online da pizzaria', lang: 'pt-BR', start_url: urlDe('./'), scope: urlDe('./'), display: 'standalone', background_color: '#104042', theme_color: '#104042', icons: src.map((n, i) => ({ src: urlDe(`icones/${n}.png`), sizes: i ? '512x512' : '192x192', type: 'image/png', purpose: i === 2 ? 'maskable' : 'any' })) }), 'application/manifest+json');
   await poe('loja.json', JSON.stringify(cfg), 'application/json');
   const liga = (rel, href) => { $(`link[rel="${rel}"]`)?.remove(); const e = document.createElement('link'); e.rel = rel; e.href = href; document.head.append(e); };
   liga('apple-touch-icon', l ? (await icone(l, 180, 1)).toDataURL('image/png') : urlDe('icones/apple.png')); $('meta[name="apple-mobile-web-app-title"]').content = curto(cfg.nome); liga('manifest', urlDe('app.webmanifest') + '?m=' + h);
@@ -374,7 +374,7 @@ function editaLogo() {
 }
 async function trocaLogo(f) { // reduz a imagem para caber no banco e abrir rápido
   const u = URL.createObjectURL(f), i = new Image();
-  try { i.src = u; await i.decode(); const k = Math.min(1, 512 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); const g = c.getContext('2d'); g.drawImage(i, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .85); if (d.length > 190000) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', .8); } cfg = { ...cfg, logo: d }; guardaLoja(); prevLogo(); avisa('Logo colocado no site'); }
+  try { i.src = u; await i.decode(); const k = Math.min(1, 512 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); const g = c.getContext('2d'); g.drawImage(i, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .85); if (d.length > 190000) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#104042'; g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', .8); } cfg = { ...cfg, logo: d }; guardaLoja(); prevLogo(); avisa('Logo colocado no site'); }
   catch { avisa('Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.'); } finally { URL.revokeObjectURL(u); }
 }
 function copia() { if ($('#bkp')) return; $('#pcorpo').innerHTML = `<div class="caixa" id="bkp"><h2>Backup</h2><p>Guarde os clientes, os pedidos, os preços e os dados da pizzaria em um arquivo. Ele abre em qualquer aparelho com este sistema.</p><div class="acoes"><button class="bt" data-exp>Baixar backup</button><label class="bt2" style="cursor:pointer">Abrir backup<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></div><div class="caixa"><h2>Preparar a apresentação</h2><p>Crie clientes e pedidos inventados para mostrar o histórico cheio, ou apague tudo para começar de novo. Preços e dados da pizzaria continuam.</p><div class="acoes"><button class="bt2" data-povoa>Criar histórico de exemplo</button><button class="bt2" data-zera>Apagar clientes e pedidos</button></div></div>`; }

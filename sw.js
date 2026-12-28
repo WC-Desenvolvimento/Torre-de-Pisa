@@ -1,5 +1,5 @@
 // Deixa o site instalável, abre sem internet e entrega o ícone e o nome escolhidos em "Editar logo"
-const COPIA = 'tp-copia-1', MARCA = 'tp-marca';
+const COPIA = 'tp-copia-2', MARCA = 'tp-marca';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('tp-copia-') && n !== COPIA).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
