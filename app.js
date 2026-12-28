@@ -57,11 +57,12 @@ addEventListener('storage', e => {
 (async () => {
   try { banco = window.claude?.use ? await window.claude.use('db') : null; } catch { banco = null; }
   if (!banco) return;
-  let primeira = true;
+  let primeira = true; const noBanco = new Set(ler('sinc', [])); // pedidos que já vieram do banco
   banco.collection('pedidos').onSnapshot(s => {
     const antes = novos(), vindos = s.docs.map(d => ({ ...d.data() })).filter(p => p && p.id && Array.isArray(p.itens));
     const m = new Map(pedidos.map(p => [p.id, p])); vindos.forEach(p => { const k = 'pedidos/' + p.id; if (!fila.has(k)) m.set(p.id, p); else if (!fila.get(k)) m.delete(p.id); });
-    if (!s.metadata?.fromCache) { ler('sinc', []).forEach(id => { if (!vindos.some(p => p.id === id) && !fila.get('pedidos/' + id)) m.delete(id); }); gravar('sinc', vindos.map(p => p.id)); } // apagado em outro aparelho
+    if (!s.metadata?.fromCache) { noBanco.forEach(id => { if (!vindos.some(p => p.id === id) && !fila.get('pedidos/' + id)) { m.delete(id); noBanco.delete(id); } }); } // apagado em outro aparelho
+    vindos.forEach(p => noBanco.add(p.id)); gravar('sinc', [...noBanco]);
     pedidos = [...m.values()].sort((a, b) => a.quando - b.quando); gravar('pedidos', pedidos);
     if (!primeira && novos() > antes) toca(); primeira = false; redesenha();
   }, () => {});
