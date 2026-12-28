@@ -261,3 +261,4 @@ footer .marca{font-size:36px}
 }
 .baixo{box-shadow:0 0 0 1.5px #ffffff4d,0 10px 30px #0006}
 .seg.q4 input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.seg.q4 label{position:relative;justify-content:center;text-align:center}.seg.q4 label:has(:focus-visible){outline:3px solid var(--realce);outline-offset:2px}@media(max-width:700px){#painel .nums dd{font-size:22px;white-space:nowrap}.seg.q4{grid-template-columns:repeat(4,1fr);gap:6px}.seg.q4 label{padding:8px 2px}}
+@media(min-width:901px) and (max-height:800px){.hero{padding-top:26px;padding-bottom:26px}.herotxt h1{font-size:clamp(70px,7.6vw,112px);margin:10px 0 18px}.herotxt .acoes{margin:18px 0 14px}.arcada{height:540px}}
