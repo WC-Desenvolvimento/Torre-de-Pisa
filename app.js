@@ -119,7 +119,7 @@ const curto = n => { const c = n.replace(/^(pizzaria|esfiharia)(\s+e\s+(pizzaria
 const urlDe = f => new URL(f, document.baseURI).href;
 async function icone(l, t, k) { // k = tamanho da logo dentro do ícone; o fundo é a própria logo, desfocada
   const i = new Image(); i.src = l; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d'), des = (n, cobre) => { const e = (cobre ? Math.max : Math.min)(n / i.naturalWidth, n / i.naturalHeight), a = i.naturalWidth * e, b = i.naturalHeight * e; g.drawImage(i, (t - a) / 2, (t - b) / 2, a, b); };
-  g.fillStyle = '#104042'; g.fillRect(0, 0, t, t); if (k < 1) { g.filter = `blur(${t / 18}px)`; des(t * 1.2, true); g.filter = 'none'; } g.imageSmoothingQuality = 'high'; des(t * k); return c;
+  g.fillStyle = '#104042'; g.fillRect(0, 0, t, t); g.imageSmoothingQuality = 'high'; des(t * k); return c;
 }
 const blobDe = c => new Promise(k => c.toBlob(k, 'image/png'));
 let marcaFeita = '', filaMarca = Promise.resolve();
